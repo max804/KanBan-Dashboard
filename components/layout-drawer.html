@@ -1,0 +1,16 @@
+<aside class="layout-drawer" id="layoutDrawer" aria-hidden="true" data-component="layout-drawer">
+  <header><span><b>Layout anpassen</b><small>Bereiche ein-/ausblenden und Fenster neu anordnen</small></span><button class="drawer-close" aria-label="Layout schließen">×</button></header>
+  <div class="drawer-content">
+    <p class="drawer-hint">Geschlossene Fenster kannst du hier oder über die Leiste <b>„Ausgeblendet“</b> unten rechts wieder öffnen.</p>
+    <h3>Hauptbereiche</h3>
+    <label><input type="checkbox" data-region-toggle="sidebar" checked><span>Navigation</span></label>
+    <label><input type="checkbox" data-region-toggle="flow" checked><span>Orchestrierungs-Flow</span></label>
+    <label><input type="checkbox" data-region-toggle="kanban" checked><span>Kanban-Board</span></label>
+    <label><input type="checkbox" data-region-toggle="stats" checked><span>Performance-Leiste</span></label>
+    <label><input type="checkbox" data-region-toggle="agents" checked><span>Agenten-Toolbar</span></label>
+    <label><input type="checkbox" data-region-toggle="bottom" checked><span>Analyse-Fenster</span></label>
+    <h3>Einzelne Fenster</h3>
+    <div id="panelToggles" class="panel-toggles"></div>
+  </div>
+  <footer><button class="button ghost" data-layout-reset>Standard wiederherstellen</button><small>Änderungen werden lokal gespeichert.</small></footer>
+</aside>

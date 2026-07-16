@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "shells": {
+    "flow": "flow-window.html",
+    "kanban": "kanban-window.html",
+    "agents": "agents-window.html",
+    "stats": "stats-strip.html",
+    "bottom": "bottom-strip.html",
+    "projectModal": "project-modal.html",
+    "restoreTray": "restore-tray.html",
+    "layoutDrawer": "layout-drawer.html"
+  },
+  "windows": {
+    "automationPerformance": "windows/stats/automation-performance.html",
+    "queueWorkload": "windows/stats/queue-workload.html",
+    "blockersRisks": "windows/stats/blockers-risks.html",
+    "tokensCosts": "windows/stats/tokens-costs.html",
+    "topAgents": "windows/stats/top-agents.html",
+    "synchronization": "windows/stats/synchronization.html",
+    "warnings": "windows/bottom/warnings.html",
+    "approvals": "windows/bottom/approvals.html",
+    "auditLog": "windows/bottom/audit-log.html",
+    "deadlines": "windows/bottom/deadlines.html",
+    "agentLoad": "windows/bottom/agent-load.html",
+    "forecast": "windows/bottom/forecast.html"
+  }
+}

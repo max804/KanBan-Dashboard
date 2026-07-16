@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Kanban Orchestrator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" aria-label="Menü">☰</button>
+      <a class="brand" href="#">
+        <span class="brand-mark">◈</span>
+        <span><strong>AI Kanban Orchestrator</strong><small>Intelligente Orchestrierung von Projekten &amp; Agenten</small></span>
+      </a>
+      <label class="search"><span>⌕</span><input placeholder="Projekte, Aufgaben, Agenten…"><kbd>⌘ K</kbd></label>
+      <div class="top-metrics">
+        <div class="metric-chip"><span class="ok">●</span><b>Systemstatus</b><small>Alle Systeme OK</small></div>
+        <div class="metric-chip"><span class="ok">●</span><b>Orchestrierung</b><small>Aktiv</small></div>
+        <div class="metric-chip wide"><span class="ok">●</span><b>Automatisierung</b><div><strong>87%</strong><i><em style="width:87%"></em></i></div></div>
+        <div class="metric-chip cost"><span>◎</span><b>Kosten gesamt</b><div><strong>23,40 €</strong><i><em style="width:61%"></em></i></div></div>
+      </div>
+      <div class="top-actions">
+        <button class="button ghost theme-toggle" data-action="theme" aria-label="Darstellung wechseln" title="Dark Mode">☾</button>
+        <button class="button ghost layout-toggle" data-action="layout" aria-expanded="false" aria-controls="layoutDrawer">▦ <span>Layout</span></button>
+        <button class="button ghost" data-action="filter">▽ <span>Filter</span></button>
+        <button class="button ghost" data-action="import">⇩ <span>Importieren</span></button>
+        <button class="button primary" data-action="new-project">＋ Neues Projekt</button>
+        <button class="avatar-button" title="Max Mustermann"><span class="avatar">MM</span><i></i></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" data-region="sidebar">
+      <nav class="main-nav">
+        <a href="#"><span>⌂</span>Dashboard</a>
+        <a href="#"><span>▣</span>Projekte</a>
+        <a class="active" href="#"><span>▥</span>Board</a>
+        <a href="#"><span>⚙</span>Agenten</a>
+        <a href="#"><span>⌁</span>Integrationen</a>
+        <a href="#"><span>♧</span>Automationen</a>
+        <a href="#"><span>▧</span>Reports</a>
+        <a href="#"><span>⚙</span>Einstellungen</a>
+      </nav>
+      <section class="system-list">
+        <div class="section-title"><b>System-Überblick</b><span>Alle Systeme OK</span></div>
+        <ul>
+          <li><span>⌘</span>GitHub Sync <b>OK</b></li>
+          <li><span>♧</span>Telegram <b>OK</b></li>
+          <li><span>◫</span>Wissensbasis <b>OK</b></li>
+          <li><span>♜</span>Vector DB <b>OK</b></li>
+          <li><span>♜</span>Datenbank <b>OK</b></li>
+          <li><span>◉</span>Queues <b>OK</b></li>
+          <li><span>▥</span>LLM-Provider <b>OK</b></li>
+        </ul>
+      </section>
+      <div class="user-card">
+        <span class="avatar">MM</span><span><b>Max Mustermann</b><small>Admin</small></span><span>⌄</span>
+      </div>
+      <button class="team-select">Team: <b>AI Orchestrators</b><span>⌄</span></button>
+    </aside>
+
+    <main class="workspace">
+      <!-- @slot flow-window:start -->
+      <section class="flow-section" data-region="flow" data-component="flow-window">
+        <div class="flow-heading"><span>⌘</span><b>End-to-End Orchestrierungs-Flow</b><i>i</i></div>
+        <div class="flow-row" id="flowRow"></div>
+      </section>
+      <!-- @slot flow-window:end -->
+      <!-- @slot kanban-window:start -->
+      <section class="kanban" id="kanban" data-region="kanban" data-component="kanban-window"></section>
+      <!-- @slot kanban-window:end -->
+      <!-- @slot stats-strip:start -->
+      <section class="stats-row" id="statsRow" data-region="stats" data-component="stats-strip">
+        <article class="stat-panel" data-window="automation-performance">
+        <h3>Automatisierung &amp; Performance</h3>
+        <div class="automation-grid">
+          <div class="gauge"><span>87%</span></div>
+          <div class="mini-kpi"><small>Durchsatz</small><strong>34/h</strong></div>
+          <div class="mini-kpi"><small>Erfolgsquote</small><strong class="ok">96%</strong></div>
+          <div class="mini-kpi"><small>Ø Bearbeitungszeit</small><strong>3,2 h</strong></div>
+        </div>
+        <div class="sparkline"><svg viewBox="0 0 220 30" preserveAspectRatio="none"><polyline fill="none" stroke="#1475ff" stroke-width="1.4" points="0,18 8,14 16,21 24,16 32,23 40,19 48,11 56,14 64,12 72,17 80,10 88,13 96,16 104,15 112,19 120,17 128,26 136,22 144,16 152,25 160,14 168,20 176,8 184,18 192,15 200,19 210,9 220,12"/></svg></div>
+      </article>
+        <article class="stat-panel" data-window="queue-workload">
+        <h3>Queue &amp; Workload</h3>
+        <div class="rows">
+          <div class="meter-row"><b>Analyse</b><div class="meter"><i style="width:55%"></i></div><span>2</span></div>
+          <div class="meter-row"><b>Rückfragen</b><div class="meter"><i style="width:60%"></i></div><span>2</span></div>
+          <div class="meter-row"><b>Umsetzung</b><div class="meter"><i style="width:76%"></i></div><span>4</span></div>
+          <div class="meter-row"><b>Review</b><div class="meter"><i style="width:48%"></i></div><span>2</span></div>
+        </div>
+        <b style="font-size:7px;display:block;margin-top:10px">Gesamt&nbsp; 12 wartend <a style="float:right;color:var(--blue)">Details anzeigen</a></b>
+      </article>
+        <article class="stat-panel" data-window="blockers-risks">
+        <h3>Blocker &amp; Risiken</h3>
+        <div class="risk-count">❌ &nbsp;2 Blocker</div>
+        <div class="risk-item"><span>RFQ-312</span><span>Security Review</span><b>Hoch</b></div>
+        <div class="risk-item"><span>IMP-103</span><span>LLM-Limit Warnung</span><b>Mittel</b></div>
+        <b style="font-size:7px">◉ &nbsp;3 Risiken <a style="float:right;color:var(--blue)">Details anzeigen</a></b>
+      </article>
+        <article class="stat-panel" data-window="tokens-costs">
+        <h3>Tokensteuerung &amp; Kosten</h3>
+        <div class="token-row"><span><span>Gesamt-Tokens (heute)</span><b>1,78M / 3,0M</b></span><div class="progress"><span style="width:59%;--bar:var(--blue)"></span></div></div>
+        <div class="token-row"><span><span>Lokal vs. Extern (Verhältnis)</span><b>72% / 28%</b></span><div class="progress"><span style="width:72%;--bar:var(--blue)"></span></div></div>
+        <div class="token-row"><span><span>Prädiktive Kosten (heute)</span><b>23,40 € / 45,00 €</b></span><div class="progress"><span style="width:52%;--bar:var(--blue)"></span></div></div>
+      </article>
+        <article class="stat-panel" data-window="top-agents">
+        <h3>Top Agenten nach Tokenverbrauch</h3>
+        <div class="rank-list">
+          <div class="rank-item"><span>♙</span><span>Coding-Agent</span><b>275,6K</b></div>
+          <div class="rank-item"><span>♙</span><span>Research-Agent</span><b>98,1K</b></div>
+          <div class="rank-item"><span>♙</span><span>Wissens-Agent</span><b>62,8K</b></div>
+          <div class="rank-item"><span>♙</span><span>GitHub-Agent</span><b>39,4K</b></div>
+          <div class="rank-item"><span>♙</span><span>Telegram-Agent</span><b>28,3K</b></div>
+        </div>
+        <a style="display:block;text-align:center;color:var(--blue);font-size:7px;margin-top:8px">Alle anzeigen</a>
+      </article>
+        <article class="stat-panel" data-window="synchronization">
+        <h3>Letzte Synchronisation</h3>
+        <div class="sync-list">
+          <div class="sync-item"><span>⌘</span><span>GitHub <small style="float:right">vor 2 min</small></span><b>✓Sync</b></div>
+          <div class="sync-item"><span>⌘</span><span>Hermes <small style="float:right">vor 3 min</small></span><b>✓Sync</b></div>
+          <div class="sync-item"><span>⌘</span><span>Telegram <small style="float:right">vor 1 min</small></span><b>✓Sync</b></div>
+          <div class="sync-item"><span>⌘</span><span>Wissensbasis <small style="float:right">vor 5 min</small></span><b>✓Sync</b></div>
+        </div>
+        <a style="display:block;text-align:center;color:var(--blue);font-size:7px;margin-top:10px">Sync-Protokoll öffnen</a>
+      </article>
+      </section>
+      <!-- @slot stats-strip:end -->
+    </main>
+
+    <!-- @slot agents-window:start -->
+    <aside class="agents-panel" data-region="agents" data-component="agents-window">
+      <div class="panel-heading"><span>♙</span><b>Agenten-Toolbar</b></div>
+      <div id="agentList"></div>
+      <button class="button outline full" data-action="add-agent">＋ Neuen Agenten hinzufügen</button>
+      <button class="agents-manage">Agenten verwalten <span>⌄</span></button>
+    </aside>
+    <!-- @slot agents-window:end -->
+
+    <!-- @slot bottom-strip:start -->
+    <section class="bottom-dashboard" id="bottomDashboard" data-region="bottom" data-component="bottom-strip">
+      <article class="bottom-panel" data-window="warnings">
+      <h3>Warnungen &amp; Eskalationen&nbsp; ⓘ</h3>
+      <div class="warning-row"><span style="color:var(--red)">●</span><span>Blocker (kritisch)</span><b>2</b><div class="meter"><i style="width:42%;background:var(--red)"></i></div><span>◷</span></div>
+      <div class="warning-row"><span style="color:var(--orange)">●</span><span>Sync-Fehler</span><b>1</b><div class="meter"><i style="width:32%;background:var(--orange)"></i></div><span>◷</span></div>
+      <div class="warning-row"><span style="color:var(--green)">●</span><span>API-Probleme</span><b>0</b><div class="meter"><i style="width:100%;background:var(--green)"></i></div><span>◷</span></div>
+      <div class="warning-row"><span style="color:var(--orange)">●</span><span>Token-Limit Warnungen</span><b>1</b><div class="meter"><i style="width:58%;background:var(--orange)"></i></div><span>◷</span></div>
+      <div class="warning-row"><span style="color:var(--orange)">●</span><span>Manuelle Review benötigt</span><b>3</b><div class="meter"><i style="width:55%;background:var(--orange)"></i></div><span>◷</span></div>
+    </article>
+      <article class="bottom-panel" data-window="approvals">
+      <h3>Freigaben (Human-in-the-loop)&nbsp; ⓘ</h3>
+      <div class="approval-row"><span>♟</span><span>Ausstehende Freigaben</span><b>4</b><button class="small-button">Anzeigen</button></div>
+      <div class="approval-row"><span>♜</span><span>Heute freigegeben</span><b>7</b><button class="small-button">Anzeigen</button></div>
+      <div class="approval-row"><span>♟</span><span>Telegram Rückfragen</span><b>2</b><button class="small-button">Anzeigen</button></div>
+      <div class="bottom-actions"><button class="button primary">＋ Freigabe erteilen</button><button class="button ghost">Alle anzeigen</button></div>
+    </article>
+      <article class="bottom-panel" data-window="audit-log">
+      <h3>Audit-Log &amp; Entscheidungsverlauf&nbsp; ⓘ</h3>
+      <div class="audit-line"><span>10:32</span><span>DEV-501</span><span>API-Endpoint entwickeln</span><span class="tag">Lokales Modell</span></div>
+      <div class="audit-line"><span>10:15</span><span>REV-602</span><span>Security Review</span><span class="tag warn">Externe LLM</span></div>
+      <div class="audit-line active"><span>09:58</span><span>RFQ-312</span><span>Telegram Rückfrage gestellt</span><span class="tag blue">Telegram</span></div>
+      <div class="audit-line"><span>09:45</span><span>DONE-701</span><span>Dokumentation aktualisieren</span><span class="tag">Wissens-Agent</span></div>
+      <div class="audit-line"><span>09:30</span><span>PLN-401</span><span>Umsetzungsplan erstellt</span><span class="tag">Planungs-Agent</span></div>
+      <button class="small-button" style="width:100%;margin-top:10px">Alle Aktivitäten anzeigen</button>
+    </article>
+      <article class="bottom-panel" data-window="deadlines">
+      <h3>SLA / Fristen</h3>
+      <div class="deadline-row"><span>Überfällig</span><b>3</b><div class="meter"><i style="width:38%;background:var(--red)"></i></div></div>
+      <div class="deadline-row"><span>Fällig heute</span><b>4</b><div class="meter"><i style="width:66%;background:var(--orange)"></i></div></div>
+      <div class="deadline-row"><span>Fällig diese Woche</span><b>8</b><div class="meter"><i style="width:82%;background:var(--orange)"></i></div></div>
+      <b style="font-size:7px">Prioritätsverteilung</b>
+      <div class="priority-bar"><span></span><span></span><span></span><span></span></div>
+      <div class="legend"><span>● Kritisch<br>3 (15%)</span><span>● Hoch<br>7 (35%)</span><span>● Mittel<br>8 (40%)</span><span>● Niedrig<br>2 (10%)</span></div>
+      <button class="small-button" style="width:100%;margin-top:15px">Alle Fristen anzeigen</button>
+    </article>
+      <article class="bottom-panel" data-window="agent-load">
+      <h3>Agenten-Auslastung&nbsp; ⓘ</h3><small>Auslastung (letzte 24h)</small>
+      <div class="load-row"><span>Coding-Agent</span><b>92%</b><span class="status-pill red">● Überlastet</span></div>
+      <div class="load-row"><span>Research-Agent</span><b>76%</b><span class="status-pill warn">● Hoch</span></div>
+      <div class="load-row"><span>Wissens-Agent</span><b>54%</b><span class="status-pill warn">● Ausgelastet</span></div>
+      <div class="load-row"><span>Planungs-Agent</span><b>38%</b><span class="status-pill warn">● Ausgelastet</span></div>
+      <div class="load-row"><span>GitHub-Agent</span><b>28%</b><span class="status-pill">● Normal</span></div>
+      <div class="load-row"><span>Telegram-Agent</span><b>18%</b><span class="status-pill">● Normal</span></div>
+      <div class="load-row"><span>GrafNet-Agent</span><b>12%</b><span class="status-pill">● Leerlauf</span></div>
+      <button class="small-button" style="width:100%;margin-top:6px">Alle Agenten anzeigen</button>
+    </article>
+      <article class="bottom-panel" data-window="forecast">
+      <h3>Token &amp; Kosten Prognose <small>(7 Tage)</small></h3>
+      <div class="forecast"><span><span>Prognose Tokens</span><b>12,4M / 21,0M &nbsp; 59%</b></span><div class="progress"><span style="width:59%;--bar:var(--blue)"></span></div></div>
+      <div class="forecast"><span><span>Prognose Kosten</span><b>187,60 € / 320,00 € &nbsp; 59%</b></span><div class="progress"><span style="width:59%;--bar:var(--blue)"></span></div></div>
+      <div class="budget-line"><span>Budget-Limit (Monat)<br><b>Verbraucht</b></span><span><b>750,00 €</b><br>23,40 € (3,1%)</span></div>
+      <button class="small-button" style="width:100%;margin-top:13px">Budget verwalten</button>
+    </article>
+    </section>
+    <!-- @slot bottom-strip:end -->
+    <footer><span>© 2025 AI Kanban Orchestrator</span><span>v2.4.1&nbsp; · &nbsp;Letztes Update: vor 2 min&nbsp;&nbsp; <b>●</b></span></footer>
+  </div>
+
+  <!-- @slot project-modal:start -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden data-component="project-modal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Schließen">×</button>
+      <div class="modal-icon">◈</div>
+      <h2 id="modalTitle">Neues Projekt</h2>
+      <p id="modalText">Lege ein neues orchestriertes Projekt an.</p>
+      <label>Projektname<input id="modalInput" placeholder="z. B. Hermes Dashboard"></label>
+      <label class="file-drop" id="fileDrop"><span>⇧</span><b>Markdown-Datei hier ablegen</b><small>oder klicken, um eine Datei auszuwählen</small><input type="file" accept=".md,.txt"></label>
+      <div class="modal-actions"><button class="button ghost modal-cancel">Abbrechen</button><button class="button primary modal-confirm">Weiter</button></div>
+    </section>
+  </div>
+  <!-- @slot project-modal:end -->
+  <div class="toast" id="toast" role="status"></div>
+  <!-- @slot restore-tray:start -->
+  <div class="restore-tray" id="restoreTray" hidden data-component="restore-tray">
+    <button class="restore-tray-toggle" data-action="restore-tray" aria-expanded="false"><span>↶</span> Ausgeblendet <b id="restoreCount">0</b></button>
+    <div class="restore-menu" id="restoreMenu" aria-hidden="true">
+      <header><b>Ausgeblendete Bereiche</b><small>Zum Wiederherstellen anklicken</small></header>
+      <div id="restoreItems"></div>
+      <button class="restore-all" data-restore-all>Alle wiederherstellen</button>
+    </div>
+  </div>
+  <!-- @slot restore-tray:end -->
+  <!-- @slot layout-drawer:start -->
+  <aside class="layout-drawer" id="layoutDrawer" aria-hidden="true" data-component="layout-drawer">
+    <header><span><b>Layout anpassen</b><small>Bereiche ein-/ausblenden und Fenster neu anordnen</small></span><button class="drawer-close" aria-label="Layout schließen">×</button></header>
+    <div class="drawer-content">
+      <p class="drawer-hint">Geschlossene Fenster kannst du hier oder über die Leiste <b>„Ausgeblendet“</b> unten rechts wieder öffnen.</p>
+      <h3>Hauptbereiche</h3>
+      <label><input type="checkbox" data-region-toggle="sidebar" checked><span>Navigation</span></label>
+      <label><input type="checkbox" data-region-toggle="flow" checked><span>Orchestrierungs-Flow</span></label>
+      <label><input type="checkbox" data-region-toggle="kanban" checked><span>Kanban-Board</span></label>
+      <label><input type="checkbox" data-region-toggle="stats" checked><span>Performance-Leiste</span></label>
+      <label><input type="checkbox" data-region-toggle="agents" checked><span>Agenten-Toolbar</span></label>
+      <label><input type="checkbox" data-region-toggle="bottom" checked><span>Analyse-Fenster</span></label>
+      <h3>Einzelne Fenster</h3>
+      <div id="panelToggles" class="panel-toggles"></div>
+    </div>
+    <footer><button class="button ghost" data-layout-reset>Standard wiederherstellen</button><small>Änderungen werden lokal gespeichert.</small></footer>
+  </aside>
+  <!-- @slot layout-drawer:end -->
+  <script src="app.js"></script>
+  <script src="enhancements.js"></script>
+</body>
+</html>
